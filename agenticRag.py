@@ -12,17 +12,11 @@ load_dotenv(override=True)
 
 
 chunks = [
-    "Hajar is a Software Engineer with 5 years of experience, specializing in Python and JavaScript.",
-    
-    "She has worked on a variety of projects, building scalable and efficient applications across different domains.",
-    
-    "Hajar is recognized for her strong problem-solving skills and her ability to quickly understand and resolve complex technical challenges.",
-    
-    "She communicates technical concepts clearly and effectively, making her a valuable bridge between technical and non-technical teams.",
-
-    "A collaborative team player, she actively contributes to team success and is always willing to support her colleagues.",
-
-    "She thrives in dynamic environments and continuously seeks to improve her skills and deliver high-quality solutions."
+    "Je m’appelle Saad, je suis étudiant en ingénierie informatique. Je poursuis mes études dans une école d’ingénieurs où je développe des compétences en programmation, intelligence artificielle et systèmes informatiques. "
+    "Passionné par la technologie, je m’intéresse particulièrement à l’innovation, aux nouvelles technologies et à la résolution de problèmes complexes. "
+    "En dehors de mes études, j’aime explorer des sujets comme la philosophie et écrire sur mes expériences personnelles. "
+    "Originaire du Maroc, j’ai effectué mon parcours scolaire avec sérieux et ambition, ce qui m’a permis d’intégrer une formation d’ingénieur. "
+    "Mon objectif est de contribuer au développement de solutions technologiques utiles et impactantes."
 ]
 
 embedding_model = OpenAIEmbeddings()
@@ -36,7 +30,7 @@ retriever=vector_store.as_retriever()
 retriever_tool = create_retriever_tool(
     retriever=retriever,
     name="cv_tool",
-    description="Use this tool to retrieve information from the candidate's CV."
+    description="Get information from the candidate's CV."
 )
 
 @tool                                                
@@ -63,5 +57,5 @@ agent = create_react_agent(
     prompt="Answer to user query using provided tools"  
 )
 
-resp = agent.invoke(input={"messages": [HumanMessage(content="Quel est le salaire de Hajar?")]})
+resp = agent.invoke(input={"messages": [HumanMessage(content="Quel est le salaire de Saad?")]})
 print(resp['messages'][-1].content)
